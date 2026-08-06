@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anish Bk - IT Specialist & Multi-Disciplinary Creator</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #090d16;
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-hover-border: rgba(99, 102, 241, 0.5);
+            --accent-primary: #6366f1;
+            --accent-secondary: #a855f7;
+            --accent-cyan: #06b6d4;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
+            --glow-gradient: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glow Backgrounds */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--glow-gradient);
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(9, 13, 22, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text .badge-intro {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 50px;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero-text h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2.2rem;
+            background: var(--accent-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+        }
+
+        /* Avatar Container Styling */
+        .profile-img-container {
+            position: relative;
+            justify-self: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: morph 8s ease-in-out infinite alternate;
+        }
+
+        .profile-img {
+            width: 310px;
+            height: 310px;
+            border-radius: 24px;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Section Global */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 3.5rem;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 2.2rem;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--card-hover-border);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-main);
+            font-size: 1.25rem;
+        }
+
+        .skill-category h3 i {
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            padding: 0.6rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .skill-item span:first-child {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--card-hover-border);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(168, 85, 247, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card i {
+            font-size: 1.5rem;
+            color: var(--accent-secondary);
+        }
+
+        .project-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        /* Experience Section */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gradient);
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--card-hover-border);
+        }
+
+        .timeline-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-item p i {
+            color: var(--accent-cyan);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: rgba(9, 13, 22, 0.9);
+        }
+
+        /* Keyframes */
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .hero-text p {
+                margin: 0 auto 2.5rem auto;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .profile-img {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Anish Bk.</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero / About Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="badge-intro">
+                    <i class="fa-solid fa-sparkles"></i> Senior Developer & Creator
+                </div>
+                <h1>Hi, I'm <span>Anish Bk</span></h1>
+                <p>A Multi-Disciplinary Tech Specialist with over a decade of experience crafting web platforms, mobile applications, visual branding, and media productions.</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn">Get in Touch <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#projects" class="btn btn-outline">View Projects</a>
+                </div>
+            </div>
+            <div class="profile-img-container">
+                <img src="myprofile.jpg" alt="Anish Bk" class="profile-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Technical <span>Expertise</span></h2>
+        <div class="skills-grid">
+            
+            <!-- Coding Skills -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-code"></i> Software Development</h3>
+                <ul class="skill-list">
+                    <li class="skill-item"><span>HTML & CSS</span> <span class="badge">10 Yrs Exp</span></li>
+                    <li class="skill-item"><span>JavaScript</span> <span class="badge">8 Yrs Exp</span></li>
+                    <li class="skill-item"><span>PHP</span> <span class="badge">8 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Python</span> <span class="badge">7 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Next.js</span> <span class="badge">2 Yrs Exp</span></li>
+                    <li class="skill-item"><span>React Native</span> <span class="badge">1 Yr Exp</span></li>
+                </ul>
+            </div>
+
+            <!-- Graphic Design Skills -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-palette"></i> Graphic Design</h3>
+                <ul class="skill-list">
+                    <li class="skill-item"><span>Logo Design</span> <span class="badge">5 Yrs Exp</span></li>
+                    <li class="skill-item"><span>UI/UX Design</span> <span class="badge">5 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Illustration</span> <span class="badge">5 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Character Design</span> <span class="badge">5 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Card Design</span> <span class="badge">5 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Pamphlet Design</span> <span class="badge">5 Yrs Exp</span></li>
+                </ul>
+            </div>
+
+            <!-- Media Skills -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-photo-film"></i> Media & Production</h3>
+                <ul class="skill-list">
+                    <li class="skill-item"><span>Video Editing</span> <span class="badge">10 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Music Production</span> <span class="badge">10 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Videography</span> <span class="badge">10 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Photography</span> <span class="badge">10 Yrs Exp</span></li>
+                    <li class="skill-item"><span>Script Writing</span> <span class="badge">10 Yrs Exp</span></li>
+                    <li class="skill-item"><span>2D & 3D Animation</span> <span class="badge">1 Yr Exp</span></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <h4>Aluminum Auto Size App</h4>
+                    <p>An automated sizing calculator built for structural and architectural design workflows.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fa-solid fa-school"></i></div>
+                    <h4>School Management System</h4>
+                    <p>Comprehensive administrative software for handling academic operations and records.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                    <h4>Blood Donate & Find App</h4>
+                    <p>A community health application designed to quickly connect donors with patients in need.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h4>School Note App</h4>
+                    <p>A mobile and web solution for sharing digital study materials among students and instructors.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fa-solid fa-hotel"></i></div>
+                    <h4>Hotel Accounting System</h4>
+                    <p>Tailored financial tracking and management software built specifically for hospitality businesses.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fa-solid fa-coins"></i></div>
+                    <h4>Gold Shop Accounting App</h4>
+                    <p>Precision accounting software designed for inventory and transaction tracking in jewelry businesses.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fa-solid fa-clipboard-user"></i></div>
+                    <h4>School Attendance App</h4>
+                    <p>A streamlined daily tracking application built for managing student attendance efficiently.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <h4>Online Shopping App</h4>
+                    <p>A modern e-commerce mobile platform designed with intuitive navigation and checkout flow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Companies I've <span>Worked With</span></h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h4>ITM HUB</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Sindhuli, Nepal</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Newstep</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Sindhuli, Nepal</p>
+            </div>
+            <div class="timeline-item">
+                <h4>NLT Production</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Sindhuli, Nepal</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Nxt Xen Tech</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Sindhuli, Nepal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2026 Anish Bk. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
